@@ -1,0 +1,19 @@
+// ==UserScript==
+// @name        fragment-userscript
+// @version     0.0.0
+// @description Shows Fragment NFT previews on username and collectible number pages.
+// @homepage    https://github.com/greasify/fragment-userscript
+// @icon        https://github.com/greasify/fragment-userscript/greasify.svg
+// @match       https://fragment.com/*
+// @updateURL   https://github.com/greasify/fragment-userscript/fragment-userscript.meta.js
+// @downloadURL https://github.com/greasify/fragment-userscript/fragment-userscript.user.js
+// ==/UserScript==
+;
+(function (css) {
+  var style = document.createElement('style')
+  style.textContent = css
+  ;(document.head || document.documentElement).appendChild(style)
+})(".tm-section-auction-thumb-column[data-fragment-nft-preview] a{display:block}.tm-section-auction-thumb-column[data-fragment-nft-preview] img.tm-section-auction-image{width:var(--lottie-width,140px);height:var(--lottie-width,140px);object-fit:cover;display:block}img.tm-cell-thumb[data-fragment-nft-preview]{aspect-ratio:1;object-fit:cover;width:28px;height:28px;margin:8px 6px}.tm-table tbody .table-cell.table-cell-thumbed:has(>img[data-fragment-nft-preview]){padding-left:40px}@media (width>=768px){.tm-table .tm-high-cells img.tm-cell-thumb[data-fragment-nft-preview]{width:40px;height:40px;margin:9px 10px}.tm-table .tm-high-cells .table-cell.table-cell-thumbed:has(>img[data-fragment-nft-preview]){padding-left:56px}}@media (width<=767px){.tm-table tbody .table-cell.table-cell-thumbed[href*=\"/number/\"] .table-cell-value-row{flex-wrap:wrap;align-items:center}.tm-table tbody .table-cell.table-cell-thumbed[href*=\"/number/\"] .table-cell-value{text-overflow:clip;flex-shrink:0;overflow:visible}}\n");
+(function () {
+var e=`data-fragment-nft-preview`,t=/^\/username\/([^/]+)\/?$/,n=/^\/number\/(\d+)\/?$/,r=e=>{let r=e.match(t)?.[1];if(r)return{kind:`username`,id:decodeURIComponent(r).toLowerCase()};let i=e.match(n)?.[1];return i?{kind:`number`,id:i}:null},i=e=>{let t=new URL(e,location.origin);return t.origin===location.origin?r(t.pathname):null},a=e=>`https://nft.fragment.com/${e.kind}/${e.id}.webp`,o=e=>{let t=a(e),n=document.querySelector(`meta[property="og:image"]`)?.getAttribute(`content`);return n===t?n:t},s=e=>e.kind===`username`?`@${e.id}`:`+${e.id}`,c=(e,t)=>{t.remove(),e.classList.remove(`tm-auction-thumbed-section`)},l=(t,n)=>{let r=document.createElement(`div`);r.className=`tm-section-auction-thumb-column`,r.setAttribute(e,``);let i=document.createElement(`div`);i.className=`tm-section-auction-thumb`;let a=document.createElement(`a`);a.href=n,a.target=`_blank`,a.rel=`noopener noreferrer`;let o=document.createElement(`img`);return o.className=`tm-section-auction-image`,o.src=n,o.alt=s(t),o.decoding=`async`,a.append(o),i.append(a),r.append(i),r},u=(e,t,n)=>{n.remove(),t.classList.remove(`table-cell-thumbed`),e.classList.remove(`table-row-thumbed`)},d=t=>{if(t.querySelector(`.tm-cell-thumb`))return;let n=t.querySelector(`td:first-child a.table-cell`);if(!n)return;let r=i(n.getAttribute(`href`)??``);if(!r)return;let o=document.createElement(`img`);o.className=`tm-cell-thumb`,o.src=a(r),o.alt=s(r),o.loading=`lazy`,o.decoding=`async`,o.setAttribute(e,``),o.addEventListener(`error`,()=>{u(t,n,o)}),n.classList.add(`table-cell-thumbed`),n.prepend(o)},f=()=>{let e=r(location.pathname);if(!e)return;let t=document.querySelector(`.tm-auction-section`);if(!t||t.querySelector(`.tm-section-auction-thumb-column`))return;let n=t.querySelector(`.tm-section-header`);if(!n)return;let i=l(e,o(e));i.querySelector(`img`)?.addEventListener(`error`,()=>{c(t,i)}),t.classList.add(`tm-auction-thumbed-section`),n.after(i)},p=()=>{document.querySelectorAll(`tr.tm-row-selectable`).forEach(e=>d(e))};(()=>{let e=()=>{f(),p()};e();let t=document.querySelector(`#aj_content`)??document.documentElement,n=!1;new MutationObserver(()=>{n||(n=!0,requestAnimationFrame(()=>{n=!1,e()}))}).observe(t,{childList:!0,subtree:!0})})();
+})();
