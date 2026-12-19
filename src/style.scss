@@ -1,8 +1,56 @@
-.basic-userscript {
-  border-top: 1px solid black;
+.tm-section-auction-thumb-column[data-fragment-nft-preview] {
+  a {
+    display: block;
+  }
+
+  img.tm-section-auction-image {
+    display: block;
+    width: var(--lottie-width, 140px);
+    height: var(--lottie-width, 140px);
+    object-fit: cover;
+  }
 }
 
-.actions {
-  display: flex;
-  gap: 8px;
+// Compact catalog thumbs stay inside native high-cell rows:
+// 44px on mobile and 58px on desktop. Gift-sized 32/58px thumbs
+// plus table-row-thumbed would stretch those rows to 76px.
+img.tm-cell-thumb[data-fragment-nft-preview] {
+  margin: 8px 6px;
+  aspect-ratio: 1;
+  width: 28px;
+  height: 28px;
+  object-fit: cover;
+}
+
+.tm-table tbody .table-cell.table-cell-thumbed:has(> img[data-fragment-nft-preview]) {
+  padding-left: 40px;
+}
+
+@media (min-width: 768px) {
+  .tm-table .tm-high-cells img.tm-cell-thumb[data-fragment-nft-preview] {
+    margin: 9px 10px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .tm-table .tm-high-cells .table-cell.table-cell-thumbed:has(> img[data-fragment-nft-preview]) {
+    padding-left: 56px;
+  }
+}
+
+// On thin layouts the number shares a row with For sale / On auction.
+// Keep the identifier intact and wrap the badge instead of stretching the row.
+@media (max-width: 767px) {
+  .tm-table tbody .table-cell.table-cell-thumbed[href*='/number/'] {
+    .table-cell-value-row {
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .table-cell-value {
+      flex-shrink: 0;
+      overflow: visible;
+      text-overflow: clip;
+    }
+  }
 }

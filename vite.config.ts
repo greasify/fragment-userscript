@@ -17,9 +17,9 @@ export default defineConfig((config) => {
           name: pkg.name,
           version: pkg.version,
           description: pkg.description,
+          homepage: 'https://github.com/greasify/fragment-userscript',
           icon: 'greasify.svg',
-          homepage: 'https://greasify.github.io/vite-userscript-template/',
-          match: 'https://example.com/',
+          match: ['https://fragment.com/*'],
         },
         server: {
           file: true,

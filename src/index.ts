@@ -1,8 +1,4 @@
-import { createCounter } from './counter'
+import { watchNftPreview } from './nft-preview'
 import './style.scss'
 
-await new Promise(resolve => setTimeout(resolve, 1))
-
-if (document.body) {
-  document.body.append(createCounter())
-}
+watchNftPreview()

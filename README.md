@@ -1,7 +1,15 @@
-# Vite Userscript template
+# Fragment Userscript
 
-> This template is based on [Vite](https://vitejs.dev) and [vite-userscript-plugin](https://github.com/greasify/vite-userscript-plugin)
+Userscript for [fragment.com](https://fragment.com): shows NFT preview images on username and collectible number pages, and in catalog tables.
+
+Item pages use Fragment's native gift thumbnail slot (`.tm-section-auction-thumb-column`). Catalog rows use the native list thumbnail (`.tm-cell-thumb`).
 
 ## Install Userscript
 
-> [vite-userscript-template.user.js](https://greasify.github.io/vite-userscript-template/vite-userscript-template.user.js)
+Run `pnpm build` and install `dist/fragment-userscript.user.js` in Tampermonkey, Greasemonkey, or Violentmonkey.
+
+For local development:
+
+```bash
+pnpm dev
+```

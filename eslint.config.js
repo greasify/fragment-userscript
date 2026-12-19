@@ -54,6 +54,7 @@ export default antfu({
     'node/prefer-global/process': 'off',
     'no-template-curly-in-string': 'off',
     'antfu/no-top-level-await': 'off',
+    'antfu/top-level-function': 'off',
     'antfu/if-newline': 'off',
     'antfu/reasonable-newline': 'off',
     'ts/method-signature-style': 'off',
